@@ -20,6 +20,7 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
     modCompileOnly files('libs/Kilt-20.1.23.jar')
     compileOnly files('libs/eventbus-6.2.40.jar')
+    modCompileOnly files('libs/loot-2.3.9+1.20.1.jar')
 }
 
 tasks.withType(JavaCompile).configureEach {
