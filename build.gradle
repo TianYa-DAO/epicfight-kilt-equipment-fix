@@ -1,0 +1,55 @@
+plugins {
+    id 'fabric-loom' version '1.6.12'
+    id 'java'
+}
+
+version = project.mod_version
+group = project.maven_group
+
+base {
+    archivesName = project.archives_base_name
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modCompileOnly files('libs/Kilt-20.1.23.jar')
+    compileOnly files('libs/eventbus-6.2.40.jar')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'US-ASCII'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${archivesBaseName}-${it}" }
+    }
+}
+
+tasks.register('dist', Copy) {
+    dependsOn remapJar
+    from(layout.buildDirectory.dir('libs')) {
+        include "${project.archives_base_name}-${project.version}.jar"
+    }
+    into(layout.projectDirectory.dir('dist'))
+}

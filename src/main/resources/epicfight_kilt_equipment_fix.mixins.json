@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "dev.kiltfix.equipment.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "epicfight-kilt-equipment-fix-refmap.json",
+  "mixins": [
+    "LivingEntityEquipmentChangeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

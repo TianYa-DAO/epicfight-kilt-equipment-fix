@@ -1,0 +1,12 @@
+.gradle/
+build/
+libs/
+.research/
+.local-build/
+verification/
+*.log
+hs_err_pid*
+replay_pid*
+nohup.out
+*.iml
+.idea/
